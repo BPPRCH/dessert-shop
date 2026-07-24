@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>禾甜 · 手作甜品</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+      font-size: 15px; line-height: 1.6; letter-spacing: .05em;
+      color: #666; background: #fff;
+    }
+    a { text-decoration: none; transition: all .3s; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    img { max-width: 100%; height: auto; display: inline-block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Watermark */
+    .watermark-top, .watermark-bottom {
+      position: fixed; left: 0; width: 100%; z-index: 999;
+      pointer-events: none; text-align: center;
+      font-size: 13px; letter-spacing: 4px; color: rgba(180,140,110,.35);
+      font-weight: 600; padding: 8px 0;
+    }
+    .watermark-top { top: 0; }
+    .watermark-bottom { bottom: 0; }
+
+    /* Header */
+    .header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,252,248,.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #f0e8e0;
+    }
+    .header .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 24px; font-weight: 700; letter-spacing: 4px; color: #3d2b1f; }
+    .logo span { color: #d4a373; }
+    .nav a {
+      margin-left: 28px; color: #5a4a3a; font-size: 14px; letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .nav a:hover { color: #d4a373; }
+
+    /* Hero */
+    .hero {
+      margin-top: 72px; height: 88vh; min-height: 500px;
+      background: linear-gradient(135deg, #fdf6ee 0%, #f0e2d0 100%);
+      display: flex; align-items: center; text-align: center;
+    }
+    .hero h1 { font-size: 56px; margin-bottom: 16px; color: #2c1f14; letter-spacing: 6px; }
+    .hero h1 em { font-style: normal; color: #d4a373; }
+    .hero p { font-size: 17px; color: #8a7a6a; margin-bottom: 36px; max-width: 480px; margin-inline: auto; }
+    .btn {
+      display: inline-block; padding: 16px 44px; border-radius: 40px;
+      background: #d4a373; color: #fff; font-size: 14px; letter-spacing: 3px;
+      transition: background .3s; border: none; cursor: pointer;
+    }
+    .btn:hover { background: #b8855a; }
+
+    /* Section */
+    .section { padding: 100px 0; }
+    .section-title { text-align: center; font-size: 34px; margin-bottom: 8px; color: #2c1f14; letter-spacing: 6px; }
+    .section-sub { text-align: center; color: #999; margin-bottom: 56px; font-size: 14px; letter-spacing: 2px; }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .f-card {
+      background: #fcf8f4; border-radius: 16px; padding: 48px 28px; text-align: center;
+      border: 1px solid #f0e8e0; transition: all .3s;
+    }
+    .f-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.06); }
+    .f-icon { font-size: 44px; margin-bottom: 18px; display: block; }
+    .f-card h3 { font-size: 18px; margin-bottom: 10px; color: #3d2b1f; letter-spacing: 2px; }
+    .f-card p { font-size: 13px; color: #999; line-height: 1.8; }
+
+    /* Menu */
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 800px; margin: 0 auto; }
+    .m-item {
+      display: flex; gap: 18px; align-items: center;
+      background: #fcf8f4; padding: 22px; border-radius: 14px; border: 1px solid #f0e8e0;
+      transition: all .3s;
+    }
+    .m-item:hover { box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+    .m-img {
+      width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #f0e2d0, #d4a373);
+      display: flex; align-items: center; justify-content: center; font-size: 38px;
+    }
+    .m-info { flex: 1; }
+    .m-info h4 { font-size: 16px; margin-bottom: 4px; color: #3d2b1f; letter-spacing: 1px; }
+    .m-info p { font-size: 13px; color: #aaa; }
+    .m-price { font-weight: 700; color: #d4a373; font-size: 18px; }
+
+    /* About */
+    .about-wrap { display: flex; gap: 60px; align-items: center; max-width: 960px; margin: 0 auto; }
+    .about-img {
+      flex: 1; height: 360px; border-radius: 20px;
+      background: linear-gradient(135deg, #f0e2d0, #e8d5c0);
+      display: flex; align-items: center; justify-content: center; font-size: 72px;
+    }
+    .about-text { flex: 1; }
+    .about-text h3 { font-size: 26px; margin-bottom: 16px; color: #2c1f14; letter-spacing: 4px; }
+    .about-text p { font-size: 14px; color: #888; line-height: 2; margin-bottom: 12px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .g-item {
+      aspect-ratio: 1; border-radius: 12px;
+      background: #e8e8e8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: all .3s; cursor: pointer;
+      color: #aaa; letter-spacing: 2px;
+    }
+    .g-item:hover { transform: scale(1.03); }
+
+    /* Testimonials */
+    .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .t-card {
+      background: #fcf8f4; border: 1px solid #f0e8e0; border-radius: 16px;
+      padding: 36px 28px; text-align: center;
+    }
+    .t-card .avatar {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+      background: linear-gradient(135deg, #d4a373, #c4956a);
+      display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff;
+    }
+    .t-card .quote { font-size: 13px; color: #999; line-height: 1.8; margin-bottom: 16px; }
+    .t-card .name { font-size: 14px; color: #3d2b1f; font-weight: 600; letter-spacing: 1px; }
+
+    /* Footer */
+    .footer {
+      background: #2c1f14; color: #c0b0a0; text-align: center; padding: 56px 0;
+    }
+    .footer h3 { font-size: 20px; margin-bottom: 8px; color: #f5ebe0; letter-spacing: 4px; }
+    .footer .social { margin-top: 20px; font-size: 13px; letter-spacing: 8px; color: #8a7a6a; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .hero { height: 70vh; }
+      .nav a { margin-left: 14px; font-size: 12px; }
+      .features, .testimonials { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about-wrap { flex-direction: column; gap: 30px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watermark-top">@halloworld作品展示 · 请勿商用</div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">禾甜<span>.</span></div>
+      <nav class="nav">
+        <a href="#">首页</a>
+        <a href="#">甜品</a>
+        <a href="#">关于</a>
+        <a href="#"> gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>甜，是<em>治愈的</em>味道</h1>
+      <p>每日手作，选用天然食材，用一份甜品温暖你的日常。</p>
+      <a href="#" class="btn">浏览菜单</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" style="background:#faf6f2;">
+    <div class="container">
+      <h2 class="section-title">我们的坚持</h2>
+      <p class="section-sub">认真对待每一份甜品</p>
+      <div class="features">
+        <div class="f-card">
+          <span class="f-icon">🥛</span>
+          <h3>天然食材</h3>
+          <p>选用进口动物奶油、新鲜水果，无添加更安心</p>
+        </div>
+        <div class="f-card">
+          <span class="f-icon">👩‍🍳</span>
+          <h3>每日手作</h3>
+          <p>凌晨现烤，当天制作，保证每一口的新鲜口感</p>
+        </div>
+        <div class="f-card">
+          <span class="f-icon">🎂</span>
+          <h3>定制服务</h3>
+          <p>生日蛋糕、下午茶甜品台，满足你的各种场景</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">人气甜品</h2>
+      <p class="section-sub">每一款都值得尝试</p>
+      <div class="menu-grid">
+        <div class="m-item">
+          <div class="m-img">🍰</div>
+          <div class="m-info">
+            <h4>伯爵红茶蛋糕</h4>
+            <p>英式伯爵茶香 + 轻盈奶油</p>
+          </div>
+          <div class="m-price">¥38</div>
+        </div>
+        <div class="m-item">
+          <div class="m-img">🍮</div>
+          <div class="m-info">
+            <h4>焦糖布丁</h4>
+            <p>法式经典，焦香顺滑</p>
+          </div>
+          <div class="m-price">¥28</div>
+        </div>
+        <div class="m-item">
+          <div class="m-img">🥐</div>
+          <div class="m-info">
+            <h4>草莓可颂</h4>
+            <p>酥脆可颂 + 新鲜草莓</p>
+          </div>
+          <div class="m-price">¥32</div>
+        </div>
+        <div class="m-item">
+          <div class="m-img">🧁</div>
+          <div class="m-info">
+            <h4>芒果千层</h4>
+            <p>层层果肉，入口即化</p>
+          </div>
+          <div class="m-price">¥42</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" style="background:#faf6f2;">
+    <div class="container">
+      <div class="about-wrap">
+        <div class="about-img">🧑‍🍳</div>
+        <div class="about-text">
+          <h3>关于禾甜</h3>
+          <p>禾甜创立于2024年，致力于用最朴素的食材呈现最本真的甜味。我们相信，好的甜品不需要复杂的装饰，食材本身的味道就是最好的表达。</p>
+          <p>每一份甜品从选材到出品，都经过反复测试与调整，只为让你在品尝的那一刻，感受到被治愈的幸福。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">精彩瞬间</h2>
+      <p class="section-sub">用镜头记录甜品的温度</p>
+      <div class="gallery">
+        <div class="g-item">可自行替换</div>
+        <div class="g-item">可自行替换</div>
+        <div class="g-item">可自行替换</div>
+        <div class="g-item">可自行替换</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:#faf6f2;">
+    <div class="container">
+      <h2 class="section-title">顾客说</h2>
+      <p class="section-sub">来自大家的真实评价</p>
+      <div class="testimonials">
+        <div class="t-card">
+          <div class="avatar">L</div>
+          <p class="quote">"蛋糕很好吃，甜度刚好不腻，已经回购好几次了，推荐伯爵红茶蛋糕！"</p>
+          <p class="name">林小姐</p>
+        </div>
+        <div class="t-card">
+          <div class="avatar">W</div>
+          <p class="quote">"给孩子订的生日蛋糕，造型精致，用料也很放心，以后就定你家了。"</p>
+          <p class="name">王女士</p>
+        </div>
+        <div class="t-card">
+          <div class="avatar">C</div>
+          <p class="quote">"下午茶点了芒果千层和草莓可颂，配送很快，包装也很用心。"</p>
+          <p class="name">陈小姐</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="watermark-bottom">@halloworld作品展示 · 请勿商用</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <h3>禾甜 · 手作甜品</h3>
+    <p>每日手作 · 用甜品治愈生活</p>
+    <div class="social">微信 · 小红书 · 抖音</div>
+  </footer>
+
+</body>
+</html>
